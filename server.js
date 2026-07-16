@@ -1,5 +1,7 @@
 import express from "express";
 import cors from "cors";
+import notFound from "./middlewares/notFound.js";
+import errorHandler from "./middlewares/errorHandler.js";
 
 
 const port = process.env.SERVER_PORT || 3000;
@@ -18,6 +20,10 @@ app.get("/", (request, response) => {
         message: 'server correctly working'
     })
 });
+
+app.use(notFound);
+app.use(errorHandler);
+
 
 app.listen(port, (error) => {
     if (error) {
