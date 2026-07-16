@@ -1,5 +1,6 @@
 import connection from "../data/connection.js";
-import { selectAllProducts } from "../utils/queries.js";
+import { selectAllProducts, showProductBySlug } from "../utils/queries.js";
+import { validateSlug } from "../middlewares/validateSlug.js";
 import groupBy from "../utils/groupBy.js";
 
 // 1. INDEX - get all products
@@ -26,4 +27,32 @@ export async function index(request, response, next) {
     } catch (error) {
         next(error); // serving error to errorHandler middleware
     };
+};
+
+export async function show(request, response, next) {
+    const slug = request.productSlug;
+
+    try {
+        
+    const [rows] = await connection.execute(showProductBySlug, [slug])
+
+    if (!rows || rows.length === 0) {
+        return response.status(404)
+        .json({
+            error: `no product found in the database with slug ${slug}`,
+            results: null
+        });
+    }
+
+    const groupedRows = groupBy(rows);
+
+    return response.status(200) 
+    .json ({
+        error: null, 
+        results: groupedRows
+    });
+
+    } catch (error) {
+        next(error);
+    }
 }
