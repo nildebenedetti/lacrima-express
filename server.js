@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import notFound from "./middlewares/notFound.js";
 import errorHandler from "./middlewares/errorHandler.js";
+import productsRouter from "./routers/products.js";
 
 
 const port = process.env.SERVER_PORT || 3000;
@@ -20,6 +21,8 @@ app.get("/", (request, response) => {
         message: 'server correctly working'
     })
 });
+
+app.use("/products", productsRouter);
 
 app.use(notFound);
 app.use(errorHandler);
