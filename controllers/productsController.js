@@ -1,9 +1,11 @@
 import connection from "../data/connection.js";
+import { selectAllProducts } from "../utils/queries.js";
+import groupBy from "../utils/groupBy.js";
 
 // 1. INDEX - get all products
 export async function index(request, response, next) {
     try {
-        const [rows] = await connection.execute('SELECT * from products;')
+        const [rows] = await connection.execute(selectAllProducts)
         // se non ci sono row, 404
         if (!rows || rows.length === 0) {
             response.status(404)
@@ -12,11 +14,13 @@ export async function index(request, response, next) {
                 results: null
             });
         }
+
+        const groupedRows = groupBy(rows);
         // se ci sono rows, error null, results: rows
         return response.status(200)
         .json({
             error: null,
-            results: rows
+            results: groupedRows
         })
 
     } catch (error) {
