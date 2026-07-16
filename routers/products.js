@@ -1,9 +1,8 @@
 import express from "express";
+import { index } from "../controllers/productsController.js";
 
 const router = express.Router();
 
-router.get('/', (request, response) => {
-    response.send('test endpoint: router correctly connected!')
-})
+router.get('/', index);
 
 export default router;
