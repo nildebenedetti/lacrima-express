@@ -93,7 +93,7 @@ function groupBy(array) {
         if (groups.length > 0) {
         const firstGroup = groups[0];
         const categories = groups.map(row => {
-            return row.category;
+            return row.category_slug;
         });
 
         const finalObj = {
@@ -101,7 +101,7 @@ function groupBy(array) {
             categories
         };
 
-        delete finalObj.category;
+        delete finalObj.category_slug;
 
         resultArray.push(finalObj);
     }
