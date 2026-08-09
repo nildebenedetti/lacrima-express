@@ -1,12 +1,12 @@
 import connection from "../data/connection.js";
 import { selectAllProducts, showProductBySlug } from "../utils/queries.js";
-import { validateSlug } from "../middlewares/validateSlug.js";
+import { validateSlug } from "../middlewares/validateProductSlug.js";
 import groupBy from "../utils/groupBy.js";
 
 // 1. INDEX - get all products
 export async function index(request, response, next) {
     try {
-        const [rows] = await connection.execute(selectAllProducts)
+        const [rows] = await connection.execute(selectAllProducts);
         // se non ci sono row, 404
         if (!rows || rows.length === 0) {
             response.status(404)
